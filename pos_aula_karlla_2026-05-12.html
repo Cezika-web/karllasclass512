@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Karlla — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Hábitos, listening e vocabulário sobre saúde</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Karlla &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/05/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre hábitos, listening com vídeos curtos, vocabulário sobre saúde e prática de estruturas no presente simples.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, trabalhamos principalmente <strong>listening com vídeos curtos</strong> e conversação sobre hábitos. No início, houve uma conversa sobre assistir filmes em inglês com legenda em português. A ideia principal foi mostrar que, no começo, é normal prestar mais atenção na legenda do que no áudio, mas cada contato com o inglês cria pequenos avanços, mesmo quando o progresso parece invisível.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, usamos um vídeo sobre <strong>“Top 10 things that age you the fastest”</strong> para praticar compreensão geral e vocabulário. A aula passou por palavras como <em>stress, smoking, alcohol, poor diet, sleep deprivation, dehydration, air pollution, loneliness</em> e <em>obesity</em>. Também foi reforçado que <strong>age</strong> pode ser substantivo (“idade”) e verbo (“envelhecer”).
+            </p>
+            <p style="margin:0 0 8px 0;">
+              A segunda parte da aula focou em <strong>bad habits</strong> e <strong>healthy habits</strong>. O vídeo explicava que o cérebro “ama hábitos” porque eles economizam energia: quando uma ação vira automática, o cérebro consegue fazer outras coisas ao mesmo tempo. A partir disso, discutimos exemplos como dirigir sempre pelo mesmo caminho, estacionar no mesmo lugar, trancar a porta, cozinhar, ir à academia, beber água, nadar, correr e lidar com estresse.
+            </p>
+            <p style="margin:0;">
+              Também revisamos pontos gramaticais importantes, especialmente o <strong>-s da terceira pessoa do singular no presente simples</strong>, em frases como <em>Your brain loves habits</em>, <em>energy goes to your brain</em> e <em>the brain works</em>. No final, a aula terminou com a estrutura <span style="font-family:monospace;">I want to start...</span> e <span style="font-family:monospace;">I want to break...</span>, falando sobre começar a ler mais e tentar quebrar o hábito de procrastinar / <em>slack off</em>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Habit</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) hábito</em><br>
+                <small>Your brain loves habits.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>To break a habit</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) quebrar / abandonar um hábito</em><br>
+                <small>I want to break the habit of slacking off.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário sobre hábitos e saúde</h3>
+            <ul>
+              <li><strong>habit</strong> – hábito</li>
+              <li><strong>bad habit</strong> – mau hábito</li>
+              <li><strong>healthy habit</strong> – hábito saudável</li>
+              <li><strong>unhealthy habit</strong> – hábito não saudável</li>
+              <li><strong>to break a habit</strong> – quebrar / abandonar um hábito</li>
+              <li><strong>to replace</strong> – substituir</li>
+              <li><strong>tiny changes</strong> – mudanças minúsculas / bem pequenas</li>
+              <li><strong>to grow</strong> – crescer</li>
+              <li><strong>make sure</strong> – tenha certeza / certifique-se</li>
+              <li><strong>addiction</strong> – vício</li>
+              <li><strong>addicted</strong> – viciado(a)</li>
+              <li><strong>stress</strong> – estresse</li>
+              <li><strong>sickness</strong> – doença / mal-estar</li>
+              <li><strong>healthy problem</strong> – problema de saúde</li>
+              <li><strong>obesity</strong> – obesidade</li>
+              <li><strong>bald</strong> – careca</li>
+              <li><strong>baldness</strong> – calvície</li>
+            </ul>
+
+            <h3>Vocabulário do vídeo “age you the fastest”</h3>
+            <ul>
+              <li><strong>to age</strong> – envelhecer</li>
+              <li><strong>smoking</strong> – fumar / tabagismo</li>
+              <li><strong>cigarette</strong> – cigarro</li>
+              <li><strong>alcohol</strong> – álcool</li>
+              <li><strong>poor diet</strong> – alimentação ruim / dieta pobre</li>
+              <li><strong>junk food</strong> – comida pouco saudável / besteiras</li>
+              <li><strong>sleep deprivation</strong> – privação de sono</li>
+              <li><strong>dehydration</strong> – desidratação</li>
+              <li><strong>air pollution</strong> – poluição do ar</li>
+              <li><strong>loneliness</strong> – solidão</li>
+              <li><strong>alone</strong> – sozinho(a)</li>
+              <li><strong>skincare</strong> – cuidados com a pele</li>
+              <li><strong>wrinkles</strong> – rugas</li>
+            </ul>
+
+            <h3>Palavras e expressões praticadas na conversa</h3>
+            <ul>
+              <li><strong>rain</strong> – chuva / chover</li>
+              <li><strong>treadmill</strong> – esteira</li>
+              <li><strong>movie</strong> – filme</li>
+              <li><strong>subtitles</strong> – legendas</li>
+              <li><strong>brain</strong> – cérebro</li>
+              <li><strong>while</strong> – enquanto</li>
+              <li><strong>about</strong> – sobre; também pode significar aproximadamente quando usado com números</li>
+              <li><strong>lock the door</strong> – trancar a porta</li>
+              <li><strong>grocery store</strong> – mercado / supermercado</li>
+              <li><strong>groceries</strong> – compras de mercado / mantimentos</li>
+              <li><strong>aisle</strong> – corredor de mercado</li>
+              <li><strong>same place</strong> – mesmo lugar</li>
+              <li><strong>against</strong> – contra</li>
+              <li><strong>reach</strong> – alcançar / pegar com a mão</li>
+              <li><strong>top pocket</strong> – bolso de cima</li>
+              <li><strong>soda</strong> – refrigerante</li>
+              <li><strong>sweets</strong> – doces</li>
+              <li><strong>busy</strong> – ocupado(a)</li>
+              <li><strong>worried</strong> – preocupado(a)</li>
+              <li><strong>nowadays</strong> – hoje em dia / atualmente</li>
+              <li><strong>currently</strong> – atualmente</li>
+              <li><strong>appearance</strong> – aparência</li>
+              <li><strong>slack off</strong> – procrastinar / enrolar / deixar de fazer o que deveria</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>Rain on the street.</li>
+              <li>I don’t like running in the street.</li>
+              <li>Top 10 things that age you the fastest.</li>
+              <li>Smoking is number one on the list.</li>
+              <li>Your brain loves habits.</li>
+              <li>The brain can do something else while you are doing a habit.</li>
+              <li>About twenty percent of your energy goes to your brain.</li>
+              <li>When the brain works, it takes a lot of energy.</li>
+              <li>They can work for us if they are healthy habits.</li>
+              <li>They can work against us if they are unhealthy habits.</li>
+              <li>You never forget a habit.</li>
+              <li>Replace bad habits with healthy habits.</li>
+              <li>They have to be tiny changes.</li>
+              <li>Make sure it is healthy.</li>
+              <li>I want to break the habit of slacking off.</li>
+              <li>I want to start reading books.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Pronúncia de “treadmill”:</strong> cuidado para não separar como “thread mill”. A palavra correta é <em>treadmill</em>, que significa esteira.</li>
+              <li><strong>Smoking x cigarette:</strong> <em>smoking</em> é o ato de fumar / tabagismo. <em>Cigarette</em> é o cigarro em si.</li>
+              <li><strong>Bad sleep x sleep deprivation:</strong> para falar de dormir mal ou falta de sono, uma forma mais natural no contexto do vídeo é <em>sleep deprivation</em>.</li>
+              <li><strong>Bad eating x poor diet:</strong> para “alimentação ruim”, usamos muito <em>poor diet</em>. Ex.: <em>Poor diet can affect your health.</em></li>
+              <li><strong>Lonely x loneliness:</strong> <em>lonely</em> é adjetivo: “solitário(a)”. <em>Loneliness</em> é substantivo: “solidão”. A terminação <strong>-ness</strong> costuma transformar adjetivos em substantivos.</li>
+              <li><strong>Bald x baldness:</strong> <em>bald</em> é adjetivo: “careca”. <em>Baldness</em> é substantivo: “calvície”.</li>
+              <li><strong>Terceira pessoa no presente simples:</strong> quando o sujeito é singular, como <em>your brain</em> ou <em>it</em>, o verbo normalmente recebe <strong>-s</strong>: <em>Your brain loves habits</em>, <em>energy goes to your brain</em>, <em>the brain works</em>.</li>
+              <li><strong>About com números:</strong> além de “sobre”, <em>about</em> pode significar “aproximadamente”. Ex.: <em>About twenty percent of your energy goes to your brain.</em></li>
+              <li><strong>While:</strong> usado para dizer “enquanto”. Ex.: <em>Your brain can do something else while you are doing a habit.</em></li>
+              <li><strong>I want to start...</strong> e <strong>I want to break...</strong>: no final da aula, a estrutura foi usada para falar de hábitos. Melhor dizer <em>I want to break the habit of slacking off</em> e <em>I want to start reading books</em>.</li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/wz_9sKuSp08"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">62%</span></td>
+                <td class="talk-time">~31 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Karlla</span></td>
+                <td><span class="talk-percent">38%</span></td>
+                <td class="talk-time">~19 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa:</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler este pós-aula de <strong>2 a 3 vezes durante a semana</strong>.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                📝 Revisar pós-aula
+              </a>
+            </p>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
